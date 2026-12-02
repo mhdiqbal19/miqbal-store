@@ -461,22 +461,31 @@ const PRODUK = [
   //   varian: ["Hitam", "Putih", "Pink"],
   //   linkShopee: "https://shopee.co.id/product/000/000",
   // },
-  // {
-  //   id: 2,
-  //   nama: "Lampu Tidur LED Aesthetic Sentuh 3 Warna USB",
-  //   kategori: "Rumah Tangga",
-  //   hargaNormal: 160000,
-  //   hargaPromo: 63000,
-  //   rating: 4.8,
-  //   terjual: 3200,
-  //   badge: "Diskon 20%",
-  //   gambar:
-  //     "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&h=600&fit=crop",
-  //   deskripsi:
-  //     "Lampu meja mini dengan 3 mode cahaya (warm, natural, cool) dan sensor sentuh. Hemat daya, bikin kamar makin cozy dan aesthetic.",
-  //   varian: ["Warm", "Natural", "RGB"],
-  //   linkShopee: "https://shopee.co.id/product/000/000",
-  // },
+  {
+    id: 2,
+    nama: "Jas Hujan Gamis Anak Muslimah Bahan PVC karet tebal kuat elastis",
+    kategori: "Jas Hujan",
+    hargaNormal: 120000,
+    hargaPromo: 55000,
+    rating: 4.8,
+    terjual: 2200,
+    badge: "Terlaris",
+    gambar:
+      "https://down-id.img.susercontent.com/file/id-11134201-81ztk-mu9i5emu6y2v6e.webp",
+    deskripsi:
+      "Jas hujan gamis anak muslimah dengan bahan PVC karet tebal, kuat, dan elastis. Cocok untuk aktivitas sehari-hari di cuaca hujan.",
+    varian: [
+      "Krem",
+      "Biru Navi",
+      "Merah Marun",
+      "Hijau Tua",
+      "Ungu Kuromi",
+      "Dusty Pink Kuromi",
+      "Blue Sky Kuromi",
+      "Hijau Army Kuromi",
+    ],
+    linkShopee: "https://s.shopee.co.id/2LaJsJ0StW",
+  },
   {
     id: 1,
     nama: "Jas Hujan Setelan MERUS Raincoat Pria Wanita Tebal dan Anti Rembes PVC 0.25 (celana full siler)",
