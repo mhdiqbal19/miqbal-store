@@ -445,22 +445,6 @@ const TOKO = {
  * `terjual` berupa angka (1200 akan tampil "1,2rb terjual").
  */
 const PRODUK = [
-  // {
-  //   id: 1,
-  //   nama: "Earphone Bluetooth TWS Bass Boost Anti Delay Mini",
-  //   kategori: "Elektronik",
-  //   hargaNormal: 129000,
-  //   hargaPromo: 59900,
-  //   rating: 4.9,
-  //   terjual: 12400,
-  //   badge: "Terlaris",
-  //   gambar:
-  //     "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&h=600&fit=crop",
-  //   deskripsi:
-  //     "TWS dengan bass mantap, koneksi stabil Bluetooth 5.3, baterai tahan hingga 20 jam dengan charging case. Cocok buat musik, gaming, dan meeting online.",
-  //   varian: ["Hitam", "Putih", "Pink"],
-  //   linkShopee: "https://shopee.co.id/product/000/000",
-  // },
   {
     id: 2,
     nama: "Jas Hujan Gamis Anak Muslimah Bahan PVC karet tebal kuat elastis",
@@ -511,52 +495,147 @@ const PRODUK = [
     ],
     linkShopee: "https://s.shopee.co.id/6fjJ0DYR6i",
   },
-  // {
-  //   id: 4,
-  //   nama: "Tas Selempang Pria Wanita Waterproof Unisex",
-  //   kategori: "Fashion",
-  //   hargaNormal: 119000,
-  //   hargaPromo: 64900,
-  //   rating: 4.7,
-  //   terjual: 1500,
-  //   badge: "Diskon 45%",
-  //   gambar:
-  //     "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&h=600&fit=crop",
-  //   deskripsi:
-  //     "Sling bag bahan tahan air dengan banyak kompartemen. Muat HP, dompet, powerbank, dan botol kecil. Simpel dan cocok untuk harian.",
-  //   varian: ["Hitam", "Abu-abu", "Coklat"],
-  //   linkShopee: "https://shopee.co.id/product/000/000",
-  // },
-  // {
-  //   id: 5,
-  //   nama: "Organizer Kabel & Gadget Portable Anti Ribet",
-  //   kategori: "Elektronik",
-  //   hargaNormal: 45000,
-  //   hargaPromo: 22900,
-  //   rating: 4.8,
-  //   terjual: 980,
-  //   badge: "Baru",
-  //   gambar:
-  //     "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600&h=600&fit=crop",
-  //   deskripsi:
-  //     "Pouch organizer untuk charger, kabel data, earphone, dan powerbank. Bahan tebal, resleting halus, ringkas dibawa traveling.",
-  //   varian: [],
-  //   linkShopee: "https://shopee.co.id/product/000/000",
-  // },
-  // {
-  //   id: 6,
-  //   nama: "Kaos Oversize Cotton Combed 24s Polos Unisex",
-  //   kategori: "Fashion",
-  //   hargaNormal: 89000,
-  //   hargaPromo: 39000,
-  //   rating: 4.9,
-  //   terjual: 5600,
-  //   badge: "Terlaris",
-  //   gambar:
-  //     "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=600&fit=crop",
-  //   deskripsi:
-  //     "Kaos oversize dari cotton combed 24s yang adem, lembut, dan tidak mudah melar. Jahitan rapi, sablon tidak mudah retak.",
-  //   varian: ["S", "M", "L", "XL"],
-  //   linkShopee: "https://shopee.co.id/product/000/000",
-  // },
+  {
+    id: 3,
+    nama: "Sepatu Lari Pria Wanita Adizero Evo SL Ringan Nyaman",
+    kategori: "Sepatu",
+    hargaNormal: 488000,
+    hargaPromo: 488000,
+    rating: 4.9,
+    terjual: 1000,
+    badge: "Baru",
+    gambar:
+      "https://down-id.img.susercontent.com/file/id-11134207-81zte-mf4uadgfe3gv1c",
+    deskripsi:
+      "Sepatu lari pria dan wanita dengan desain sporty yang ringan dan nyaman dipakai lari, gym, maupun harian. Tersedia banyak pilihan warna dan ukuran 36-45 EU. Bisa COD.",
+    varian: [
+      "EVO SL Hijau",
+      "EVO SL Putih",
+      "EVO SL Hitam",
+      "EVO SL Krem",
+      "Hitam Merah",
+      "Lucid Lemon",
+    ],
+    linkShopee: "https://s.shopee.co.id/9zzl1yWG3d",
+  },
+  {
+    id: 4,
+    nama: "Setelan Kaos Running Dry Fit KOZZO + Celana Pendek Pria Tanpa Saku",
+    kategori: "Pakaian Olahraga",
+    hargaNormal: 145500,
+    hargaPromo: 54592,
+    rating: 4.9,
+    terjual: 10000,
+    badge: "Diskon 62%",
+    gambar:
+      "https://down-id.img.susercontent.com/file/sg-11134201-8258l-mvwxv6xo3r41f8",
+    deskripsi:
+      "Setelan kaos dan celana pendek bahan dry fit yang ringan, adem, dan cepat kering. Celana tanpa saku sehingga tidak mengganggu saat bergerak. Cocok untuk lari, gym, atau harian.",
+    varian: ["Hitam", "Putih", "Merah", "Abu", "Navy", "Hijau Army", "Maroon"],
+    linkShopee: "https://s.shopee.co.id/70M9SWpxjG",
+  },
+  {
+    id: 5,
+    nama: "Jas Hujan Anak Jumpsuit PVC Tebal Usia 1-6 Tahun",
+    kategori: "Jas Hujan",
+    hargaNormal: 102000,
+    hargaPromo: 51000,
+    rating: 4.9,
+    terjual: 10000,
+    badge: "Diskon 50%",
+    gambar:
+      "https://down-id.img.susercontent.com/file/id-11134207-7ra0i-mbs8p9xezic05b",
+    deskripsi:
+      "Jas hujan jumpsuit anak bahan PVC tebal, elastis, anti air dan anti angin. Dilengkapi resleting dan kancing snap, serta tali hoodie di leher. Untuk usia 1-6 tahun.",
+    varian: [
+      "Hitam",
+      "Dusty Pink",
+      "Merah Tua",
+      "Biru Tua",
+      "Lilac",
+      "Sage",
+      "Krem",
+    ],
+    linkShopee: "https://s.shopee.co.id/LpFWInrQG",
+  },
+  {
+    id: 6,
+    nama: "Isku Kunci Sok Set 53 Pcs Socket 1/4 Inch Tool Kit Lengkap",
+    kategori: "Perkakas",
+    hargaNormal: 235694,
+    hargaPromo: 235694,
+    rating: 4.9,
+    terjual: 10000,
+    badge: "Terlaris",
+    gambar:
+      "https://down-id.img.susercontent.com/file/id-11134207-81ztn-muda2g36p1xk59",
+    deskripsi:
+      "Set kunci sok 53 pcs (drive 1/4 inch) lengkap dengan mata sok dan drill bit. Cocok untuk perawatan motor, mobil, dan perbaikan di rumah. Garansi 12 bulan.",
+    varian: ["53Pc 24G (Upg 2026)", "53Pc 72G (Upg 2026)"],
+    linkShopee: "https://s.shopee.co.id/5qAC4cvq0X",
+  },
+  {
+    id: 7,
+    nama: "No Void Minds FORMLOCK Oversized T-Shirt Core",
+    kategori: "Fashion",
+    hargaNormal: 66000,
+    hargaPromo: 99900,
+    rating: 4.9,
+    terjual: 10000,
+    badge: "Diskon 34%",
+    gambar:
+      "https://down-id.img.susercontent.com/file/id-11134207-822wj-mofb91nb747g93",
+    deskripsi:
+      "Kaos oversized bahan katun FORMLOCK yang lebih berisi, tidak mudah lemas, dan tetap rapi saat dipakai. Model longgar, lengan pendek, cocok untuk harian.",
+    varian: ["Charcoal", "Smoke", "Ash", "Steel", "Oatmeal", "Cloud", "Espresso", "Wood", "Umber", "Silver", "Carbon", "Roast"],
+    linkShopee: "https://s.shopee.co.id/1gKd707amq",
+  },
+  {
+    id: 8,
+    nama: "Timbangan Badan Digital Kaca Tempered Layar LCD Max 180kg",
+    kategori: "Kesehatan",
+    hargaNormal: 49900,
+    hargaPromo: 93800,
+    rating: 4.9,
+    terjual: 10000,
+    badge: "Diskon 55%",
+    gambar:
+      "https://down-id.img.susercontent.com/file/sg-11134201-8258y-mtdlpt9kdh52b5",
+    deskripsi:
+      "Timbangan badan digital dengan permukaan kaca tempered dan layar LCD. Kapasitas hingga 180 kg, pengukuran akurat. Pilihan model baterai atau USB charge.",
+    varian: ["Hitam + Baterai", "Hitam + USB Charge", "Pink + Baterai", "Pink + USB Charge"],
+    linkShopee: "https://s.shopee.co.id/6L6SfdMv2H",
+  },
+  {
+    id: 9,
+    nama: "Headset Kabel Type C dan Lightning",
+    kategori: "Elektronik",
+    hargaNormal: 148000,
+    hargaPromo: 148000,
+    rating: 4.8,
+    terjual: 114,
+    badge: null,
+    gambar:
+      "https://down-id.img.susercontent.com/file/id-11134207-81ztf-mrextwvd2epz2d",
+    deskripsi:
+      "Headset berkabel dengan pilihan konektor Type C atau Lightning. Praktis untuk musik, telepon, dan video tanpa perlu baterai.",
+    varian: ["Type C", "Type Lightning"],
+    linkShopee: "https://s.shopee.co.id/3B9QtpUAdU",
+  },
+  {
+    id: 10,
+    nama: "Kaos Kaki Sport 3/4 Pria Wanita Paket 5 Pasang",
+    kategori: "Fashion",
+    hargaNormal: 22331,
+    hargaPromo: 35000,
+    rating: 4.8,
+    terjual: 10000,
+    badge: "Diskon 36%",
+    gambar:
+      "https://down-id.img.susercontent.com/file/id-11134207-81ztq-muls6jxrzfgj6c",
+    deskripsi:
+      "Paket 5 pasang kaos kaki sport 3/4 di atas mata kaki. Bahan katun, poliester, dan spandex yang halus, tebal, dan nyaman. Ukuran 37-43.",
+    varian: ["Hitam", "Abu-Abu", "Putih", "Random Warna"],
+    linkShopee: "https://s.shopee.co.id/3VmHIS3CPQ",
+  },
 ];
