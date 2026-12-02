@@ -27,6 +27,8 @@ import {
   ShieldCheck,
   Sparkles,
   ArrowDown,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -35,8 +37,41 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 const SHOPEE = "#EE4D2D";
+const PER_HALAMAN = 8; // jumlah produk per halaman (kelipatan 4 agar grid rapi)
 
 /* ---------- helpers ---------- */
+/** Daftar nomor halaman dengan elipsis, mis. [1, "...", 4, 5, 6, "...", 9] */
+const daftarHalaman = (aktif, total) => {
+  if (total <= 5) return Array.from({ length: total }, (_, i) => i + 1);
+  const set = new Set([1, total, aktif - 1, aktif, aktif + 1]);
+  const arr = [...set].filter((n) => n >= 1 && n <= total).sort((a, b) => a - b);
+  const out = [];
+  arr.forEach((n, i) => {
+    if (i && n - arr[i - 1] > 1) out.push("...");
+    out.push(n);
+  });
+  return out;
+};
+
+/**
+ * Kelompok kategori yang tampil sebagai tombol filter.
+ * Tiap produk punya `kategori` sendiri (bebas), lalu dipetakan ke kelompok di sini.
+ * Kategori yang belum didaftarkan otomatis jadi kelompoknya sendiri.
+ */
+const KELOMPOK = {
+  Fashion: "Fashion",
+  "Jas Hujan": "Fashion",
+  Sepatu: "Olahraga",
+  "Pakaian Olahraga": "Olahraga",
+  Perkakas: "Rumah & Alat",
+  Kesehatan: "Rumah & Alat",
+  "Rumah Tangga": "Rumah & Alat",
+  Elektronik: "Elektronik",
+};
+const kelompokDari = (p) => KELOMPOK[p.kategori] ?? p.kategori;
+
+const cocokKategori = (p, k) => k === "Semua" || kelompokDari(p) === k;
+
 const rupiah = (n) => "Rp" + n.toLocaleString("id-ID");
 
 const ribuan = (n) =>
@@ -57,14 +92,10 @@ export default function ECatalog() {
   const [query, setQuery] = useState("");
   const [kategori, setKategori] = useState("Semua");
   const [aktif, setAktif] = useState(null); // produk yang dibuka di modal
+  const [halaman, setHalaman] = useState(1);
 
   const daftarKategori = useMemo(
-    () => [
-      "Semua",
-      "Terlaris",
-      "Promo",
-      ...new Set(PRODUK.map((p) => p.kategori)),
-    ],
+    () => ["Semua", ...new Set(PRODUK.map(kelompokDari))],
     [],
   );
 
@@ -72,15 +103,19 @@ export default function ECatalog() {
     const q = query.trim().toLowerCase();
     return PRODUK.filter((p) => {
       const cocokNama = p.nama.toLowerCase().includes(q);
-      const cocokKat =
-        kategori === "Semua" ||
-        (kategori === "Terlaris" &&
-          (p.badge === "Terlaris" || p.terjual >= 1000)) ||
-        (kategori === "Promo" && p.hargaPromo < p.hargaNormal) ||
-        p.kategori === kategori;
+      const cocokKat = cocokKategori(p, kategori);
       return cocokNama && cocokKat;
     });
   }, [query, kategori]);
+
+  const totalHalaman = Math.max(1, Math.ceil(hasil.length / PER_HALAMAN));
+  const halamanAktif = Math.min(halaman, totalHalaman);
+  const tampil = hasil.slice((halamanAktif - 1) * PER_HALAMAN, halamanAktif * PER_HALAMAN);
+
+  const ke = (n) => {
+    setHalaman(n);
+    document.getElementById("daftar-produk")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <div
@@ -152,13 +187,19 @@ export default function ECatalog() {
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setHalaman(1);
+              }}
               placeholder="Cari produk..."
               className="h-12 w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-10 text-sm shadow-sm outline-none transition placeholder:text-slate-400 focus:border-[#EE4D2D] focus:ring-4 focus:ring-orange-100"
             />
             {query && (
               <button
-                onClick={() => setQuery("")}
+                onClick={() => {
+                  setQuery("");
+                  setHalaman(1);
+                }}
                 aria-label="Hapus pencarian"
                 className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:bg-slate-100"
               >
@@ -167,21 +208,23 @@ export default function ECatalog() {
             )}
           </div>
 
-          <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="mt-3 flex flex-wrap gap-2">
             {daftarKategori.map((k) => {
               const on = kategori === k;
               return (
                 <button
                   key={k}
-                  onClick={() => setKategori(k)}
-                  className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-2 text-xs font-semibold transition active:scale-95 ${
+                  onClick={() => {
+                    setKategori(k);
+                    setHalaman(1);
+                  }}
+                  aria-pressed={on}
+                  className={`rounded-full px-4 py-2 text-[13px] font-semibold transition active:scale-95 ${
                     on
-                      ? "border-[#EE4D2D] bg-[#EE4D2D] text-white shadow-md shadow-orange-200"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+                      ? "bg-slate-900 text-white shadow-sm"
+                      : "bg-white text-slate-600 ring-1 ring-slate-200 hover:ring-slate-300"
                   }`}
                 >
-                  {k === "Terlaris" && <Flame size={13} />}
-                  {k === "Promo" && <BadgePercent size={13} />}
                   {k}
                 </button>
               );
@@ -190,8 +233,9 @@ export default function ECatalog() {
         </section>
 
         {/* ========== GRID PRODUK ========== */}
-        <p className="mb-3 mt-2 text-xs text-slate-500">
+        <p id="daftar-produk" className="mb-3 mt-2 scroll-mt-44 text-xs text-slate-500">
           {hasil.length} produk{kategori !== "Semua" && ` · ${kategori}`}
+          {totalHalaman > 1 && ` · Halaman ${halamanAktif} dari ${totalHalaman}`}
         </p>
 
         {hasil.length === 0 ? (
@@ -204,10 +248,56 @@ export default function ECatalog() {
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-            {hasil.map((p) => (
+            {tampil.map((p) => (
               <ProductCard key={p.id} p={p} onOpen={() => setAktif(p)} />
             ))}
           </div>
+        )}
+
+        {totalHalaman > 1 && (
+          <nav
+            aria-label="Navigasi halaman"
+            className="mt-8 flex items-center justify-center gap-1.5"
+          >
+            <button
+              onClick={() => ke(halamanAktif - 1)}
+              disabled={halamanAktif === 1}
+              aria-label="Halaman sebelumnya"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition enabled:active:scale-95 disabled:opacity-40"
+            >
+              <ChevronLeft size={18} />
+            </button>
+
+            {daftarHalaman(halamanAktif, totalHalaman).map((n, idx) =>
+              n === "..." ? (
+                <span key={`gap-${idx}`} className="px-1 text-slate-400">
+                  …
+                </span>
+              ) : (
+                <button
+                  key={n}
+                  onClick={() => ke(n)}
+                  aria-current={n === halamanAktif ? "page" : undefined}
+                  className={`h-10 min-w-10 rounded-xl border px-3 text-sm font-semibold transition active:scale-95 ${
+                    n === halamanAktif
+                      ? "border-[#EE4D2D] bg-[#EE4D2D] text-white shadow-md shadow-orange-200"
+                      : "border-slate-200 bg-white text-slate-600 shadow-sm"
+                  }`}
+                >
+                  {n}
+                </button>
+              )
+            )}
+
+            <button
+              onClick={() => ke(halamanAktif + 1)}
+              disabled={halamanAktif === totalHalaman}
+              aria-label="Halaman berikutnya"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition enabled:active:scale-95 disabled:opacity-40"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </nav>
         )}
 
         <footer className="mt-12 border-t border-slate-200 pt-5 text-center">
